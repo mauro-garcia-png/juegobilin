@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Que gane Belén | El Juego</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    h1 {
+      font-size: 50px;
+      color: #c0392b;
+    }
+    p {
+      font-size: 24px;
+      margin: 20px 0;
+    }
+    button {
+      font-size: 20px;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .si { background-color: #27ae60; color: white; }
+    .no { background-color: #e74c3c; color: white; }
+    .resultado {
+      font-size: 60px;
+      margin-top: 50px;
+    }
+    img {
+      margin-top: 20px;
+      max-width: 400px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body id="juego">
+  <h1>QUE GANE BELÉN | EL JUEGO</h1>
+  <p>¿Eres Belén?</p>
+  <button class="si" onclick="mostrarResultado('si')">Sí</button>
+  <button class="no" onclick="mostrarResultado('no')">No</button>
+
+  <script>
+    function mostrarResultado(opcion) {
+      let contenido = "";
+      if (opcion === "si") {
+        contenido = `
+          <div class="resultado" style="color: green;">¡GANASTE! 🎉</div>
+          <img src="ganaste.jpeg?text=GANASTE" alt="Ganaste">
+        `;
+      } else {
+        contenido = `
+          <div class="resultado" style="color: red;">¡PERDISTE! 💀</div>
+          <img src="perdiste.jpg?text=PERDISTE" alt="Perdiste">
+        `;
+      }
+      document.body.innerHTML = contenido;
+    }
+  </script>
+</body>
+</html>
